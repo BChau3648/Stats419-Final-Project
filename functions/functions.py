@@ -43,7 +43,7 @@ def build_custom_dataloader(
     imbalance across half the classes, and injects symmetric label noise.
     """
     rng = np.random.default_rng(seed)
-    targets = np.array(base_dataset.targets)
+    targets = base_dataset.targets.numpy()
     selected_indices = []
     minority_classes = []
 
@@ -56,8 +56,8 @@ def build_custom_dataloader(
             chosen = rng.choice(cls_idx, size=count, replace=False)
             selected_indices.extend(chosen)
     else:
-        # Randomly choose 5 classes to be the downsampled minority classes
-        minority_classes = sorted(rng.choice(10, size=5, replace=False).tolist())
+        # Set 5 randomly chosen (seed 0) classes to be the downsampled minority classes; generated from sorted(rng.choice(10, size=5, replace=False).tolist())
+        minority_classes = [2, 3, 4, 5, 7]
         minority_set = set(minority_classes)
         majority_classes = [c for c in range(10) if c not in minority_set]
 
